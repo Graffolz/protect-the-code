@@ -1,11 +1,23 @@
 # Protect the Code
 
-К каждой задаче имеется Техническое задание, доступное в `stepik`.
+[Проект 15.5](https://stepik.org/lesson/1343895/step/1?unit=1359604) курса MOST Java Backend Access. Исходный [шаблон Jusan](https://github.com/jusan-singularity/protect-the-code) адаптирован для JDK 21, Maven 3.9 и Spring Boot 4.2.1.
 
-| Шаг | Название     | Ссылка                  | 
-| --- | ------- | -------------------------     |
-| 1   | hellojunit    | [stepik.org](https://stepik.org/lesson/716657/step/1?unit=717446)     |
-| 2   | mockito  | [stepik.org](https://stepik.org/lesson/716658/step/1?unit=717447)     |
-| 3   | integro     | [stepik.org](https://stepik.org/lesson/716659/step/1?unit=717448)     |
+Выполните из корня репозитория три команды.
 
-К каждому проекту из списка нужно написать тесты, которые можно запустить, используя `./mvnv clean test`.
+```sh
+mvn -f hellojunit/pom.xml test
+mvn -f mockito/pom.xml test
+mvn -f integro/pom.xml test
+```
+
+* hellojunit проверяет запуск контекста и HTTP-ответ /employee, включая статус, формат и четыре поля сотрудника.
+* mockito проверяет подстановку сервиса имён, передачу названия цветка и числа лепестков, текст сообщения, адресатов, дату и идентификатор.
+* integro проверяет создание заказа на 100 EUR, оплату, запрос чека в USD, отказ для ошибочных данных и повторной оплаты. В тестах MockMvc клиент курса валют заменён через Mockito. При запуске на случайном порту WebTestClient обращается к приложению, а оно запрашивает курс у локального MockWebServer.
+
+Всего 15 тестов. Для имитации карты допускаются только шестнадцать нулей. Настоящие банковские сведения вводить нельзя. Внешние платежи и запросы к службе обмена валют в тестах отсутствуют.
+
+## Дополнительная проверка в PostgreSQL
+
+По умолчанию тесты используют H2. Для запуска семи интеграционных проверок в PostgreSQL используйте пустые временные базы. Flyway создаёт в них таблицы, а тесты записывают заказы. Рабочие базы подключать нельзя.
+
+В каталоге integro передайте отдельный временный пароль через переменную POSTGRES_PASSWORD и выполните `docker compose up -d --wait`. Задайте SPRING_DATASOURCE_USERNAME равным training, SPRING_DATASOURCE_PASSWORD равным значению POSTGRES_PASSWORD и SPRING_DATASOURCE_URL равным jdbc:postgresql://127.0.0.1:5433/training. Запустите `mvn test`. После проверки выполните `docker compose down`. Данные этого контейнера находятся в памяти и удаляются при остановке.

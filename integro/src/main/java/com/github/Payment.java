@@ -6,10 +6,12 @@ import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.OneToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 
 @Entity
 @Data
@@ -18,7 +20,8 @@ import javax.persistence.OneToOne;
 @NoArgsConstructor
 public class Payment {
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "shop_sequence")
+    @SequenceGenerator(name = "shop_sequence", sequenceName = "hibernate_sequence", allocationSize = 1)
     private Long id;
     @OneToOne
     @NonNull

@@ -21,7 +21,7 @@ public class ExchangeRateClient {
                 .uri(baseUrl + "/v6/{apiKey}/pair/{from}/{to}", apiKey, from, to)
                 .retrieve()
                 .bodyToMono(ExchangeResponse.class)
-                .blockOptional()
+                .blockOptional(java.time.Duration.ofSeconds(5))
                 .map(response -> {
                     if ("error".equals(response.getResult())) {
                         throw new ExchangeFailure();

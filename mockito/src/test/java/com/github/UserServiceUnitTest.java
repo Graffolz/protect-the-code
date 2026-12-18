@@ -9,15 +9,20 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 
-/*
-    Необходимо замокать nameService и протестировать userService.getUserName
-    TODO
-        Использовать аннотацию запуска проекта с использованием SpringJUnit4ClassRunner
-        Использовать аннотацию SpringBootTest вместе с MocksApplication.class
-        Добавить ссылка на UserService
-        Добавить ссылку на NameService
-        Написать функцию для тестирования userService которая мокает nameService и возвращает "Mock user name"
-*/
+@RunWith(SpringJUnit4ClassRunner.class)
+@SpringBootTest(classes = {MocksApplication.class, NameServiceTestConfiguration.class})
+@ActiveProfiles("test")
 public class UserServiceUnitTest {
-    // your solution
+    @Autowired
+    private UserService userService;
+
+    @Autowired
+    private NameService nameService;
+
+    @Test
+    public void returnsNameForRequestedId() {
+        Mockito.when(nameService.getUserName("42")).thenReturn("Mock user name");
+        Assert.assertEquals("Mock user name", userService.getUserName("42"));
+        Mockito.verify(nameService).getUserName("42");
+    }
 }

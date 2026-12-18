@@ -1,15 +1,16 @@
-version: "3"
-
 services:
   db:
-    image: postgres
+    image: postgres:18.7
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgress
-      - POSTGRES_DB=postgres
+      POSTGRES_USER: training
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a temporary test password}
+      POSTGRES_DB: training
     ports:
-      - "5433:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-volumes: 
-  pgdata:
+      - "127.0.0.1:5433:5432"
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "training", "-d", "training"]
+      interval: 2s
+      timeout: 2s
+      retries: 25

@@ -1,5 +1,5 @@
 spring:
   datasource:
-    url: jdbc:tc:postgresql:13.2-alpine://payment
+    url: jdbc:h2:mem:orders-${random.uuid};MODE=PostgreSQL
   jpa:
-    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false

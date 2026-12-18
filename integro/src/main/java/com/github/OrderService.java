@@ -3,11 +3,12 @@ package com.github;
 import lombok.RequiredArgsConstructor;
 import org.javamoney.moneta.Money;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.money.CurrencyUnit;
 import javax.money.Monetary;
 import javax.money.MonetaryAmount;
-import javax.persistence.EntityNotFoundException;
+import jakarta.persistence.EntityNotFoundException;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -27,6 +28,7 @@ public class OrderService {
         return orderRepository.findById(orderId).orElseThrow(EntityNotFoundException::new);
     }
 
+    @Transactional
     public Payment pay(Long orderId, String creditCardNumber) {
         Order order = orderRepository.findById(orderId).orElseThrow(EntityNotFoundException::new);
 
